@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MainQCQ</title>
+<style>
+  :root {
+    --azul: #3b82f6;
+    --indigo: #6366f1;
+    --roxo: #8b5cf6;
+    --magenta: #d946ef;
+    --rosa: #ec4899;
+    --gradiente: linear-gradient(90deg, var(--azul), var(--roxo), var(--rosa));
+    --fundo: linear-gradient(135deg, #e6f0ff 0%, #f3e8ff 50%, #ffe4f1 100%);
+    --texto: #2e2a5a;
+    --texto-secundario: #6b6890;
+    --branco: #ffffff;
+    --sombra: rgba(99, 102, 241, 0.25);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--fundo) fixed;
+    color: var(--texto);
+  }
+
+  .tela { display: none; }
+  .tela.ativa { display: block; }
+
+  /* Tela inicial */
+  #inicial.ativa {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .cartao-inicial {
+    background: var(--branco);
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px var(--sombra);
+    text-align: center;
+  }
+
+  h1.titulo {
+    margin: 0 0 8px;
+    font-size: clamp(2.25rem, 9vw, 3.5rem);
+    font-weight: 800;
+    background: var(--gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  p.subtitulo {
+    margin: 0 0 32px;
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 20px;
+    transition: background 0.2s, transform 0.1s, filter 0.2s;
+    font-family: inherit;
+  }
+
+  button:active { transform: scale(0.98); }
+
+  .btn-principal {
+    width: 100%;
+    background: var(--gradiente);
+    color: var(--branco);
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+  }
+
+  .btn-principal:hover { filter: brightness(1.08); }
+
+  /* Tela de ferramentas */
+  #ferramentas {
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .cabecalho-ferramentas {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .cabecalho-ferramentas h2 {
+    margin: 0 0 6px;
+    font-size: 1.8rem;
+    background: var(--gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .cabecalho-ferramentas p {
+    margin: 0;
+    color: var(--texto-secundario);
+  }
+
+  .grade {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Celulares em retrato (até 599 px) */
+  @media (max-width: 599px) {
+    body { padding: 12px; }
+    .cartao-inicial { padding: 32px 20px; }
+    p.subtitulo { font-size: 0.95rem; margin-bottom: 26px; }
+    #ferramentas { padding: 24px 12px; }
+    .cabecalho-ferramentas { margin-bottom: 20px; }
+    .cabecalho-ferramentas h2 { font-size: 1.5rem; }
+    .card { padding: 20px; }
+    .card a.acessar { padding: 14px 20px; }
+    .tour-balao { bottom: 12px; padding: 16px 18px; }
+    .tour-acoes { flex-wrap: wrap; }
+    .tour-acoes .contagem { order: -1; width: 100%; text-align: center; }
+    .tour-acoes button { flex: 1; }
+  }
+
+  /* Tablets e celulares em paisagem (600 px ou mais): duas colunas */
+  @media (min-width: 600px) {
+    .grade { grid-template-columns: 1fr 1fr; }
+    .cartao-inicial { max-width: 460px; padding: 44px 36px; }
+    .tour-balao { max-width: 480px; }
+  }
+
+  /* Tablets grandes e desktop */
+  @media (min-width: 1024px) {
+    .cartao-inicial { max-width: 520px; }
+    .cabecalho-ferramentas h2 { font-size: 2.1rem; }
+    .grade { gap: 28px; }
+  }
+
+  /* Paisagem em celulares e telas baixas: pouca altura disponível */
+  @media (orientation: landscape) and (max-height: 500px) {
+    #inicial { padding: 12px; }
+    .cartao-inicial { padding: 20px 28px; }
+    h1.titulo { font-size: clamp(2rem, 6vw, 2.5rem); margin-bottom: 4px; }
+    p.subtitulo { margin-bottom: 16px; }
+    #ferramentas { padding: 16px; }
+    .cabecalho-ferramentas { margin-bottom: 14px; }
+    .cabecalho-ferramentas h2 { font-size: 1.4rem; }
+    .grade { gap: 14px; }
+    .card { padding: 16px 20px; gap: 8px; }
+    .voltar { margin-top: 16px; }
+    .tour-balao { bottom: 8px; padding: 12px 16px; max-height: 50vh; overflow-y: auto; }
+    .tour-balao p { margin-bottom: 10px; }
+  }
+
+  .card {
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 8px 30px var(--sombra);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: box-shadow 0.2s;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    background: var(--gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  .card a.acessar {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--gradiente);
+    color: var(--branco);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+  }
+
+  .card a.acessar:hover { filter: brightness(1.08); }
+
+  .voltar {
+    display: block;
+    margin: 28px auto 0;
+    background: var(--branco);
+    color: var(--texto);
+    box-shadow: 0 4px 14px var(--sombra);
+  }
+
+  /* Tour */
+  .tour-camada {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 40, 0.55);
+    display: none;
+    z-index: 20;
+  }
+
+  .tour-camada.aberta { display: block; }
+
+  .tour-balao {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 420px;
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 20px 22px;
+    box-shadow: 0 12px 40px var(--sombra);
+    z-index: 21;
+  }
+
+  .tour-balao h4 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    background: var(--gradiente);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .tour-balao p {
+    margin: 0 0 14px;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .tour-acoes {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tour-acoes .contagem {
+    font-size: 0.85rem;
+    color: var(--texto-secundario);
+  }
+
+  .btn-secundario {
+    background: #f1f0fb;
+    color: var(--texto);
+    padding: 10px 14px;
+  }
+
+  .btn-tour {
+    background: var(--gradiente);
+    color: var(--branco);
+    padding: 10px 16px;
+  }
+
+  .destaque {
+    position: relative;
+    z-index: 21;
+    box-shadow: 0 0 0 3px var(--roxo), 0 12px 40px var(--sombra);
+    border-radius: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<section id="inicial" class="tela ativa">
+  <div class="cartao-inicial">
+    <h1 class="titulo">QCQ</h1>
+    <p class="subtitulo">Quartou com o Quarteto</p>
+    <button class="btn-principal" id="btn-tour">Fazer Tour</button>
+  </div>
+</section>
+
+<!-- Tela de ferramentas -->
+<section id="ferramentas" class="tela">
+  <div class="cabecalho-ferramentas">
+    <h2>Ferramentas do QCQ</h2>
+    <p>Escolha uma ferramenta para acessar.</p>
+  </div>
+
+  <div class="grade" id="grade">
+    <article class="card" data-tour="1">
+      <h3>Sorteador de Palavras</h3>
+      <p>Sorteia palavras comuns do português para jogos de adivinhação, sem repetir nenhuma até o ciclo reiniciar.</p>
+      <a class="acessar" href="https://alvarohcp.github.io/QCQ-SorteadorPalavras/" target="_blank" rel="noopener">Acessar</a>
+    </article>
+
+    <article class="card" data-tour="2">
+      <h3>Sorteador de Letras</h3>
+      <p>Sorteia letras do alfabeto internacional (A a Z) para jogos de adivinhação, mostrando a palavra do alfabeto fonético ao lado de cada letra.</p>
+      <a class="acessar" href="https://alvarohcp.github.io/QCQ-SorteadorLetras/" target="_blank" rel="noopener">Acessar</a>
+    </article>
+  </div>
+
+  <button class="btn-secundario voltar" id="btn-voltar">Voltar ao início</button>
+</section>
+
+<!-- Tour -->
+<div class="tour-camada" id="tour-camada"></div>
+<div class="tour-balao" id="tour-balao" hidden>
+  <h4 id="tour-titulo"></h4>
+  <p id="tour-texto"></p>
+  <div class="tour-acoes">
+    <button class="btn-secundario" id="tour-pular">Pular</button>
+    <span class="contagem" id="tour-contagem"></span>
+    <button class="btn-tour" id="tour-proximo">Próximo</button>
+  </div>
+</div>
+
+<script>
+  const telaInicial = document.getElementById("inicial");
+  const telaFerramentas = document.getElementById("ferramentas");
+  const btnTour = document.getElementById("btn-tour");
+  const btnVoltar = document.getElementById("btn-voltar");
+  const camada = document.getElementById("tour-camada");
+  const balao = document.getElementById("tour-balao");
+  const tourTitulo = document.getElementById("tour-titulo");
+  const tourTexto = document.getElementById("tour-texto");
+  const tourContagem = document.getElementById("tour-contagem");
+  const tourProximo = document.getElementById("tour-proximo");
+  const tourPular = document.getElementById("tour-pular");
+
+  // Passos do tour: cada passo destaca um card da tela de ferramentas
+  const passos = [
+    {
+      seletor: '[data-tour="1"]',
+      titulo: "Sorteador de Palavras",
+      texto: "Sorteia palavras para jogos de adivinhação. Clique em Acessar para abrir."
+    },
+    {
+      seletor: '[data-tour="2"]',
+      titulo: "Sorteador de Letras",
+      texto: "Sorteia letras do alfabeto internacional, com a palavra fonética ao lado de cada uma."
+    }
+  ];
+
+  let passoAtual = 0;
+  let destacado = null;
+
+  function mostrarTela(tela) {
+    telaInicial.classList.remove("ativa");
+    telaFerramentas.classList.remove("ativa");
+    tela.classList.add("ativa");
+    window.scrollTo(0, 0);
+  }
+
+  function limparDestaque() {
+    if (destacado) destacado.classList.remove("destaque");
+    destacado = null;
+  }
+
+  function encerrarTour() {
+    limparDestaque();
+    camada.classList.remove("aberta");
+    balao.hidden = true;
+    passoAtual = 0;
+  }
+
+  function mostrarPasso(indice) {
+    const passo = passos[indice];
+    const alvo = document.querySelector(passo.seletor);
+    limparDestaque();
+    destacado = alvo;
+    alvo.classList.add("destaque");
+    alvo.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    tourTitulo.textContent = passo.titulo;
+    tourTexto.textContent = passo.texto;
+    tourContagem.textContent = `${indice + 1} de ${passos.length}`;
+    tourProximo.textContent = indice === passos.length - 1 ? "Concluir" : "Próximo";
+  }
+
+  function iniciarTour() {
+    // Tour retirado: o botão apenas abre a rota /ferramentas
+    location.hash = "#/ferramentas";
+  }
+
+  // Roteamento: #/ mostra a tela inicial e #/ferramentas mostra a tela exclusiva das ferramentas
+  function rotear() {
+    encerrarTour();
+    mostrarTela(location.hash === "#/ferramentas" ? telaFerramentas : telaInicial);
+  }
+  window.addEventListener("hashchange", rotear);
+  rotear();
+
+  btnTour.addEventListener("click", iniciarTour);
+
+  btnVoltar.addEventListener("click", () => {
+    location.hash = "#/";
+  });
+
+  tourProximo.addEventListener("click", () => {
+    if (passoAtual < passos.length - 1) {
+      passoAtual++;
+      mostrarPasso(passoAtual);
+    } else {
+      encerrarTour();
+    }
+  });
+
+  tourPular.addEventListener("click", encerrarTour);
+  camada.addEventListener("click", encerrarTour);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !balao.hidden) encerrarTour();
+  });
+</script>
+
+</body>
+</html>
